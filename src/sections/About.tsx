@@ -1,12 +1,12 @@
 import RichText from '../components/RichText.tsx';
-import { profile, work } from '../content.ts';
+import { education, profile, work } from '../content.ts';
 
 export default function About() {
   const current = work[0];
   const facts = [
-    { label: 'Currently', value: current ? `${current.role} at ${current.company}` : profile.roles[0] },
+    { label: 'Currently', value: current ? `${current.role}, ${current.company}` : profile.title },
     { label: 'Based in', value: profile.location },
-    { label: 'Shooting on', value: profile.camera },
+    { label: 'Studied', value: `${education.degree}, SF State` },
   ];
 
   return (

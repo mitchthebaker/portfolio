@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useRef, useState } from 'react';
 import SectionHeader from '../components/SectionHeader.tsx';
+import { sectionIndex } from '../lib/sections.ts';
 import ArrowIcon from '../components/ArrowIcon.tsx';
 import SplitChars from '../components/SplitChars.tsx';
-import { useMediaQuery } from '../hooks/useMediaQuery.ts';
+import CursorPreview from '../components/CursorPreview.tsx';
 import { projects, type Project } from '../content.ts';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -29,97 +30,32 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
       {body}
     </a>
   ) : (
-    <div className="project">{body}</div>
+    <div className="project roll">{body}</div>
   );
 }
 
-/** Floating preview that trails the cursor while a linked project row is hovered. */
-function usePreview(active: boolean, start: RefObject<{ x: number; y: number }>) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!active || !el) return;
-    let { x, y } = start.current;
-    let targetX = x;
-    let targetY = y;
-    let frame = 0;
-
-    const onMove = (event: PointerEvent) => {
-      targetX = event.clientX;
-      targetY = event.clientY;
-    };
-    const tick = () => {
-      x += (targetX - x) * 0.16;
-      y += (targetY - y) * 0.16;
-      // Lean into the direction of travel.
-      const tilt = Math.max(-10, Math.min(10, (targetX - x) * 0.08));
-      el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg)`;
-      frame = requestAnimationFrame(tick);
-    };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    frame = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('pointermove', onMove);
-    };
-  }, [active, start]);
-
-  return ref;
-}
-
 export default function Projects() {
-  const canHover = useMediaQuery('(hover: hover) and (pointer: fine)');
-  const [hovered, setHovered] = useState<number | null>(null);
-  const start = useRef({ x: 0, y: 0 });
-  const previewRef = usePreview(canHover && hovered !== null, start);
-  const current = hovered === null ? null : projects[hovered];
+  const listRef = useRef<HTMLOListElement>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const images = projects.flatMap((project) => (project.image ? [project.image] : []));
+  if (projects.length === 0) return null;
 
   return (
     <section className="section" id="projects" tabIndex={-1} aria-labelledby="projects-title">
-      <SectionHeader id="projects-title" index="02" title="Projects" aside="Selected work" />
-      <ol className="index">
+      <SectionHeader id="projects-title" index={sectionIndex('projects')} title="Projects" aside="Selected" />
+      <ol className="index" ref={listRef}>
         {projects.map((project, i) => (
           <li
             className="reveal"
             key={project.name}
-            onPointerEnter={(event) => {
-              if (!project.url) return;
-              start.current = { x: event.clientX, y: event.clientY };
-              setHovered(i);
-            }}
+            onPointerEnter={() => setHovered(project.image ?? null)}
             onPointerLeave={() => setHovered(null)}
           >
             <ProjectRow project={project} index={i} />
           </li>
         ))}
       </ol>
-
-      {canHover && (
-        <div className="preview" ref={previewRef} aria-hidden="true">
-          <div
-            className={[
-              'preview__inner',
-              current && 'is-visible',
-              current && !current.image && 'preview__inner--badge',
-            ]
-              .filter(Boolean)
-              .join(' ')}
-          >
-            {projects.map((project) =>
-              project.image ? (
-                <img
-                  key={project.name}
-                  src={project.image}
-                  alt=""
-                  className={project === current ? 'is-active' : undefined}
-                />
-              ) : null,
-            )}
-            {current && !current.image && <span className="preview__badge">Visit ↗</span>}
-          </div>
-        </div>
-      )}
+      <CursorPreview images={images} active={hovered} listRef={listRef} />
     </section>
   );
 }

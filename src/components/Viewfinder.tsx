@@ -82,7 +82,7 @@ export default function Viewfinder({ photos, interval = 4500, className }: Viewf
             aria-hidden={i !== index}
             width={p.width}
             height={p.height}
-            fetchPriority={i === 0 ? 'high' : 'auto'}
+            loading="lazy"
             decoding="async"
           />
         ))}

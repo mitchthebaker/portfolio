@@ -1,5 +1,7 @@
 // Everything the site says lives in this file. Edit here; the components just render it.
-// Entries marked TODO are placeholders. Replace them before merging to main.
+//
+// Experience, education and toolkit come from Mitchel's August 2022 resume and the previous
+// version of this site. Anything since then (marked TODO) still needs adding.
 //
 // In `statement` and `about`: *words in asterisks* render in the italic serif,
 // and {avatar} drops your portrait inline.
@@ -8,47 +10,101 @@ import avatar from './assets/avatar.webp';
 import lisbon from './assets/photos/lisbon.webp';
 import goldenGate from './assets/photos/golden-gate.webp';
 import pointReyes from './assets/photos/point-reyes.webp';
+import firstDigitalShot from './assets/work/first-digital.webp';
+import veevShot from './assets/work/veev.webp';
+import heartbleedShot from './assets/work/heartbleed.webp';
 import portfolioShot from './assets/projects/portfolio.webp';
 
 export const profile = {
   name: 'Mitchel Baker',
-  roles: ['Software Engineer', 'Photographer'],
+  title: 'Software Engineer',
+  discipline: 'Full-stack',
   location: 'San Francisco, CA',
   coordinates: '37.77° N, 122.42° W',
   timeZone: 'America/Los_Angeles',
   timeZoneLabel: 'SF',
-  camera: 'Canon EOS Rebel T6',
   avatar,
-  // TODO: your real address.
+  // TODO: your current address.
   email: 'TODO@mitchelbaker.com',
-  // TODO: make these yours.
-  statement: 'Software engineer building for the web, and a *photographer* when the light is good.',
+  statement:
+    'Full-stack software engineer building web products end to end, from the *interface* to the API, database, and the pipeline that ships it.',
   about:
-    "Hi, I'm Mitchel {avatar} — a software engineer in San Francisco who likes building things for the web that feel *fast and considered.* Away from the keyboard, I'm usually out *chasing light* with a camera.",
+    "Hi, I'm Mitchel {avatar} — a software engineer in San Francisco. My work is *full stack* by nature: intuitive interfaces, the business logic behind them, and the pipelines and servers that ship it all. Off the clock, I'm usually in the ocean or out exploring the Bay.",
 };
 
 export interface Job {
   company: string;
   role: string;
+  /** Shown in the experience list. */
   period: string;
-  summary: string;
+  /** Short form for the hero summary. */
+  years: string;
+  location?: string;
+  type?: string;
+  highlights: string[];
+  stack: string[];
   url?: string;
+  /** Screenshot that follows the cursor when the row is hovered. */
+  image?: string;
 }
 
-// TODO: replace with real roles, most recent first.
+// Most recent first. TODO: add any roles since August 2022, and update First Digital's end date.
 export const work: Job[] = [
   {
-    company: 'Company name',
+    company: 'First Digital',
     role: 'Software Engineer',
-    period: '20XX — Now',
-    summary: 'One or two sentences about what you build there and the impact it has.',
+    period: 'Apr 2022 — Present',
+    years: '2022 — Now',
+    type: 'Contract',
+    highlights: [
+      'Led the redesign of the First2UMedia website with modular, scalable React and TypeScript components.',
+      'Rendered a Google Maps heatmap showing the intensity of geographic data across the United States.',
+      'Set up DNS and CDN hosting through DigitalOcean’s App Platform.',
+    ],
+    stack: ['React', 'TypeScript', 'Material UI', 'Google Maps API', 'DigitalOcean', 'CI/CD'],
+    image: firstDigitalShot,
   },
   {
-    company: 'Previous company',
-    role: 'Role',
-    period: '20XX — 20XX',
-    summary: 'One or two sentences about what you worked on.',
+    company: 'VEEV',
+    role: 'Software Engineer',
+    period: 'Oct 2019 — Oct 2020, May 2021',
+    years: '2019 — 21',
+    location: 'San Francisco, CA',
+    highlights: [
+      'Introduced new checkout functionality for an ecommerce platform where people browse events, groups and local merchants.',
+      'Built payment intents with Stripe.js for an integrated, modern payment experience.',
+    ],
+    stack: ['JavaScript', 'jQuery', 'PHP', 'Laravel', 'PostgreSQL', 'Stripe'],
+    image: veevShot,
   },
+  {
+    company: 'Heartbleed',
+    role: 'Software Developer Intern',
+    period: 'Apr 2019 — Oct 2019',
+    years: '2019',
+    location: 'Remote',
+    highlights: [
+      'Built in-game mechanics for an online trading card game: playing cards to the battlefield, managing the deck and the graveyard.',
+      'Improved the live chat where players talk to opponents or enter game commands.',
+      'Worked through GitHub code reviews and planned features in Trello.',
+    ],
+    stack: ['JavaScript', 'jQuery', 'Node.js', 'Socket.io'],
+    image: heartbleedShot,
+  },
+];
+
+export const education = {
+  degree: 'B.S. Computer Science',
+  school: 'San Francisco State University',
+  period: 'Aug 2017 — Dec 2021',
+  note: 'Cum Laude',
+};
+
+export const toolkit = [
+  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Node.js', 'PHP', 'SQL', 'Shell'] },
+  { label: 'Frameworks', items: ['React', 'Redux', 'Express', 'Laravel', 'GraphQL / Apollo'] },
+  { label: 'Cloud & DevOps', items: ['AWS (EC2, RDS, S3, CodePipeline)', 'Docker', 'Nginx', 'DigitalOcean', 'CI/CD'] },
+  { label: 'Testing', items: ['React Testing Library', 'Enzyme'] },
 ];
 
 export interface Project {
@@ -57,25 +113,20 @@ export interface Project {
   tags: string[];
   year: string;
   url?: string;
-  /** Shown floating next to the cursor when the row is hovered. */
+  /** Screenshot that follows the cursor when the row is hovered. */
   image?: string;
 }
 
+// TODO: add recent projects. Ones hosted on their own subdomain can link straight there.
+// If this list is empty, the Projects section and its nav link are hidden.
 export const projects: Project[] = [
   {
     name: 'mitchelbaker.com',
-    description: 'This site. Static React + Vite, deployed on Cloudflare Pages.',
-    tags: ['React', 'TypeScript', 'Vite'],
+    description: 'This site. Static React and TypeScript on Vite, deployed to Cloudflare Pages.',
+    tags: ['React', 'TypeScript', 'Vite', 'Cloudflare'],
     year: '2026',
     url: 'https://github.com/mitchthebaker/portfolio',
     image: portfolioShot,
-  },
-  // TODO: add real projects. Ones hosted on their own subdomain can link straight there.
-  {
-    name: 'Project name',
-    description: 'What it is and what is interesting about how it works.',
-    tags: ['Tag', 'Tag'],
-    year: '20XX',
   },
 ];
 
@@ -90,6 +141,8 @@ export interface Photo {
   date?: string;
   settings?: string[];
 }
+
+export const camera = 'Canon EOS Rebel T6';
 
 export const photos: Photo[] = [
   {
@@ -131,7 +184,6 @@ export interface Link {
 }
 
 export const links: Link[] = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mitchel-baker-146768146/' },
   { label: 'GitHub', href: 'https://github.com/mitchthebaker' },
-  // TODO: fill in or delete.
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/TODO' },
 ];

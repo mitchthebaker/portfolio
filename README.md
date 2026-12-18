@@ -1,8 +1,8 @@
 # mitchelbaker.com
 
-Personal site for Mitchel Baker, software engineer and photographer. A static React + TypeScript app built with [Vite](https://vite.dev) and hosted on [Cloudflare Pages](https://pages.cloudflare.com). There is no server, no Docker, and nothing to keep running.
+Personal site for Mitchel Baker, full-stack software engineer. A static React + TypeScript app built with [Vite](https://vite.dev) and hosted on [Cloudflare Pages](https://pages.cloudflare.com). There is no server, no Docker, and nothing to keep running.
 
-**Design:** a camera viewfinder motif on warm paper. The hero cycles through real photos with their actual EXIF exposure readouts, set against full-width condensed type (Archivo), with Instrument Serif italic accents and JetBrains Mono labels. Motion: letter-by-letter intro, a scroll-reactive marquee, scroll-scrubbed reveals, a pinned sideways photo strip, and project previews that trail the cursor. Smooth scrolling comes from [Lenis](https://github.com/darkroomengineering/lenis). Everything falls back to a still, fully usable page for visitors who prefer reduced motion.
+**Design:** editorial and work-first, on warm paper. Full-width condensed type (Archivo) with Instrument Serif italic accents and JetBrains Mono labels. The hero leads with a summary of recent roles; the Experience section lists each role with highlights and stack, and a screenshot trails the cursor as you move down the list. Photography is a small section near the end: a camera viewfinder that cycles through a few photos with their real EXIF exposure readouts. Motion: letter-by-letter intro, a scroll-reactive marquee, scroll-scrubbed reveals, and smooth scrolling from [Lenis](https://github.com/darkroomengineering/lenis). Everything falls back to a still, fully usable page for visitors who prefer reduced motion.
 
 ## Local development
 
@@ -23,10 +23,10 @@ All copy and links live in **`src/content.ts`**: statement, about, work history,
 ```
 src/
   content.ts          ← edit this
-  sections/           Hero, Band, About, Work, Projects, Photos, Contact
-  components/         Nav, Viewfinder, Marquee, Clock, SplitChars, RichText, …
+  sections/           Hero, Band, About, Experience, Projects, Photos, Contact
+  components/         Nav, Viewfinder, CursorPreview, Marquee, Clock, SplitChars, RichText, …
   lib/smoothScroll.ts Lenis setup + in-page link handling
-  assets/             avatar, photos, project previews (all pre-compressed)
+  assets/             avatar, photos, work + project previews (all pre-compressed)
   styles.css
 public/
   _headers            Cloudflare Pages response headers (caching, security)

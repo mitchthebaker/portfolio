@@ -9,7 +9,7 @@ function Asterisk() {
   );
 }
 
-const ITEMS = [...profile.roles, profile.location.split(',')[0]];
+const ITEMS = [profile.title, 'React', 'TypeScript', 'Node.js', profile.location.split(',')[0]];
 
 export default function Band() {
   return (

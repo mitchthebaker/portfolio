@@ -4,13 +4,8 @@ import SplitChars from './SplitChars.tsx';
 import { useMediaQuery } from '../hooks/useMediaQuery.ts';
 import { setScrollLocked } from '../lib/smoothScroll.ts';
 import { links, profile } from '../content.ts';
+import { SECTIONS } from '../lib/sections.ts';
 
-const SECTIONS = [
-  { href: '#work', label: 'Work' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#photos', label: 'Photos' },
-  { href: '#contact', label: 'Contact' },
-];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -49,10 +44,10 @@ export default function Nav() {
         </a>
         <nav className="nav__links" aria-label="Sections">
           <ul>
-            {SECTIONS.map(({ href, label }, i) => (
-              <li key={href}>
-                <a href={href} className="roll">
-                  <sup>0{i + 1}</sup>
+            {SECTIONS.map(({ id, label, index }) => (
+              <li key={id}>
+                <a href={`#${id}`} className="roll">
+                  <sup>{index}</sup>
                   <span className="visually-hidden">{label}</span>
                   <SplitChars text={label} />
                 </a>
@@ -76,10 +71,10 @@ export default function Nav() {
       <div id="menu" ref={menuRef} className={menuOpen ? 'menu menu--open' : 'menu'}>
         <nav aria-label="Sections">
           <ol className="menu__links">
-            {SECTIONS.map(({ href, label }, i) => (
-              <li key={href} style={{ '--i': i } as CSSProperties}>
-                <a href={href} onClick={() => setOpen(false)}>
-                  <span className="label">(0{i + 1})</span>
+            {SECTIONS.map(({ id, label, index }, i) => (
+              <li key={id} style={{ '--i': i } as CSSProperties}>
+                <a href={`#${id}`} onClick={() => setOpen(false)}>
+                  <span className="label">({index})</span>
                   {label}
                 </a>
               </li>

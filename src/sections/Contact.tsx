@@ -2,6 +2,7 @@ import SplitChars from '../components/SplitChars.tsx';
 import ArrowIcon from '../components/ArrowIcon.tsx';
 import Clock from '../components/Clock.tsx';
 import { links, profile } from '../content.ts';
+import { sectionIndex } from '../lib/sections.ts';
 
 const year = new Date().getFullYear();
 
@@ -9,7 +10,7 @@ export default function Contact() {
   return (
     <footer className="contact" id="contact" tabIndex={-1} aria-labelledby="contact-title">
       <div className="contact__top label">
-        <span>(04)</span>
+        <span>({sectionIndex('contact')})</span>
         <h2 id="contact-title" className="contact__heading">
           Contact
         </h2>
