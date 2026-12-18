@@ -1,27 +1,24 @@
-import Marquee from '../components/Marquee.tsx';
+import Sprite from '../components/Sprite.tsx';
 import { profile } from '../content.ts';
 
-function Asterisk() {
-  return (
-    <svg className="band__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M12 0v24M0 12h24M3.5 3.5l17 17M20.5 3.5l-17 17" stroke="currentColor" strokeWidth="3.2" />
-    </svg>
-  );
-}
+const items = [profile.title, 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'AWS', 'San Francisco'];
 
-const ITEMS = [profile.title, 'React', 'TypeScript', 'Node.js', profile.location.split(',')[0]];
-
+/** A scrolling ticker between the title screen and the rest. Decorative: it repeats what the page says. */
 export default function Band() {
+  const group = (copy: number) => (
+    <span className="ticker__group" key={copy}>
+      {[...items, ...items].map((item, i) => (
+        <span className="ticker__item" key={i}>
+          <Sprite name="star" scale={2} />
+          {item}
+        </span>
+      ))}
+    </span>
+  );
+
   return (
-    <div className="band">
-      <Marquee className="band__strip" speed={-90}>
-        {ITEMS.map((item) => (
-          <span className="band__item" key={item}>
-            {item}
-            <Asterisk />
-          </span>
-        ))}
-      </Marquee>
+    <div className="ticker" aria-hidden="true">
+      <div className="ticker__track">{[0, 1].map(group)}</div>
     </div>
   );
 }

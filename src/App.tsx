@@ -7,17 +7,10 @@ import Experience from './sections/Experience.tsx';
 import Projects from './sections/Projects.tsx';
 import Photos from './sections/Photos.tsx';
 import Contact from './sections/Contact.tsx';
-import { handleAnchorClicks, initSmoothScroll } from './lib/smoothScroll.ts';
+import { handleAnchorClicks } from './lib/scroll.ts';
 
 export default function App() {
-  useEffect(() => {
-    const stopSmoothScroll = initSmoothScroll();
-    const stopAnchors = handleAnchorClicks();
-    return () => {
-      stopAnchors();
-      stopSmoothScroll();
-    };
-  }, []);
+  useEffect(() => handleAnchorClicks(), []);
 
   return (
     <>

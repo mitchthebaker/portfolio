@@ -1,87 +1,103 @@
-import { useRef, useState } from 'react';
 import SectionHeader from '../components/SectionHeader.tsx';
+import Sprite from '../components/Sprite.tsx';
 import { sectionIndex } from '../lib/sections.ts';
-import CursorPreview from '../components/CursorPreview.tsx';
-import ArrowIcon from '../components/ArrowIcon.tsx';
 import { education, toolkit, work } from '../content.ts';
 
 export default function Experience() {
-  const listRef = useRef<HTMLOListElement>(null);
-  const [hovered, setHovered] = useState<string | null>(null);
-  const images = work.flatMap((job) => (job.image ? [job.image] : []));
-
   return (
     <section className="section" id="experience" tabIndex={-1} aria-labelledby="experience-title">
-      <SectionHeader id="experience-title" index={sectionIndex('experience')} title="Experience" aside={`${work.length} roles`} />
+      <SectionHeader
+        id="experience-title"
+        index={sectionIndex('experience')}
+        title="Experience"
+        icon="briefcase"
+        aside={`${work.length} roles`}
+      />
 
-      <ol className="index" ref={listRef}>
-        {work.map((job) => (
-          <li className="job reveal" key={`${job.company}-${job.period}`}>
-            <div className="job__when">
-              <span className="label">{job.period}</span>
-              <span className="label job__where">{[job.type, job.location].filter(Boolean).join(' · ')}</span>
-            </div>
-            {/* Only the title triggers the preview, so it never covers the highlights being read. */}
-            <div
-              className="job__who"
-              onPointerEnter={() => setHovered(job.image ?? null)}
-              onPointerLeave={() => setHovered(null)}
-            >
-              <h3 className="job__role">{job.role}</h3>
-              <p className="job__company">
-                {job.url ? (
-                  <a href={job.url}>
-                    {job.company} <ArrowIcon className="external-arrow" />
-                  </a>
-                ) : (
-                  job.company
+      <ol className="stack-list">
+        {work.map((job) => {
+          const current = /present/i.test(job.period);
+          return (
+            <li className="card card--lift job reveal" key={`${job.company}-${job.period}`}>
+              <div className="job__head">
+                <div>
+                  <h3 className="job__role">{job.role}</h3>
+                  <p className="job__company">
+                    {job.url ? <a href={job.url}>{job.company}</a> : job.company}
+                    {current && <span className="badge badge--now">Now</span>}
+                  </p>
+                </div>
+                <p className="job__when">
+                  <span>{job.period}</span>
+                  <span className="muted">{[job.type, job.location].filter(Boolean).join(' · ')}</span>
+                </p>
+              </div>
+              <div className="job__body">
+                <ul className="bullets">
+                  {job.highlights.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+                {job.image && (
+                  <img
+                    className="screen job__shot"
+                    src={job.image}
+                    alt={`Screenshot of ${job.company} work`}
+                    loading="lazy"
+                    decoding="async"
+                    width={960}
+                    height={600}
+                  />
                 )}
-              </p>
-            </div>
-            <div className="job__what">
-              <ul className="job__highlights">
-                {job.highlights.map((line) => (
-                  <li key={line}>{line}</li>
+              </div>
+              <ul className="chips" aria-label="Stack">
+                {job.stack.map((tool) => (
+                  <li key={tool}>{tool}</li>
                 ))}
               </ul>
-              <ul className="tags" aria-label="Stack">
-                {job.stack.map((tech) => (
-                  <li className="tag" key={tech}>
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-        <li className="job job--education reveal">
-          <div className="job__when">
-            <span className="label">{education.period}</span>
-            <span className="label job__where">(Education)</span>
-          </div>
-          <div className="job__who">
-            <h3 className="job__role">{education.degree}</h3>
-            <p className="job__company">{education.school}</p>
-          </div>
-          <div className="job__what">
-            <p className="job__note">{education.note}</p>
-          </div>
-        </li>
+            </li>
+          );
+        })}
       </ol>
 
-      <div className="toolkit reveal">
-        <span className="label toolkit__label">(Toolkit)</span>
-        <dl className="toolkit__groups">
-          {toolkit.map((group) => (
-            <div key={group.label}>
-              <dt className="label">{group.label}</dt>
-              <dd>{group.items.join(', ')}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      <div className="loadout">
+        <article className="card edu reveal">
+          <h3 className="card__title">
+            <Sprite name="cap" scale={3} />
+            Education
+          </h3>
+          <p className="edu__degree">{education.degree}</p>
+          <p className="edu__school">{education.school}</p>
+          <p className="muted">{education.period}</p>
+          {education.note && (
+            <span className="badge">
+              <Sprite name="star" scale={1} />
+              {education.note}
+            </span>
+          )}
+        </article>
 
-      <CursorPreview images={images} active={hovered} listRef={listRef} className="preview--compact" />
+        <section className="card toolkit reveal" aria-labelledby="toolkit-title">
+          <h3 className="card__title" id="toolkit-title">
+            <Sprite name="chest" scale={3} />
+            Toolkit
+          </h3>
+          <dl className="toolkit__groups">
+            {toolkit.map((group) => (
+              <div key={group.label}>
+                <dt>{group.label}</dt>
+                <dd>
+                  <ul className="chips">
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
     </section>
   );
 }

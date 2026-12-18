@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Clock from './Clock.tsx';
-import SplitChars from './SplitChars.tsx';
+import Sprite from './Sprite.tsx';
 import { useMediaQuery } from '../hooks/useMediaQuery.ts';
-import { setScrollLocked } from '../lib/smoothScroll.ts';
+import { setScrollLocked } from '../lib/scroll.ts';
 import { links, profile } from '../content.ts';
 import { SECTIONS } from '../lib/sections.ts';
-
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -38,18 +37,20 @@ export default function Nav() {
 
   return (
     <>
-      <header className={menuOpen ? 'nav nav--menu-open' : 'nav'}>
+      <header className="nav">
         <a className="nav__brand" href="#top">
-          {profile.name}
+          <span className="nav__badge" aria-hidden="true">
+            MB
+          </span>
+          <span className="nav__name">{profile.name}</span>
         </a>
         <nav className="nav__links" aria-label="Sections">
           <ul>
-            {SECTIONS.map(({ id, label, index }) => (
+            {SECTIONS.map(({ id, label }) => (
               <li key={id}>
-                <a href={`#${id}`} className="roll">
-                  <sup>{index}</sup>
-                  <span className="visually-hidden">{label}</span>
-                  <SplitChars text={label} />
+                <a href={`#${id}`}>
+                  <Sprite name="cursor" scale={2} className="select-cursor" />
+                  {label}
                 </a>
               </li>
             ))}
@@ -59,7 +60,7 @@ export default function Nav() {
         <button
           ref={buttonRef}
           type="button"
-          className="nav__menu-button"
+          className="btn btn--small nav__menu-button"
           aria-expanded={menuOpen}
           aria-controls="menu"
           onClick={() => setOpen((o) => !o)}
@@ -74,14 +75,15 @@ export default function Nav() {
             {SECTIONS.map(({ id, label, index }, i) => (
               <li key={id} style={{ '--i': i } as CSSProperties}>
                 <a href={`#${id}`} onClick={() => setOpen(false)}>
-                  <span className="label">({index})</span>
+                  <Sprite name="cursor" scale={3} className="select-cursor" />
+                  <span className="menu__index">{index}</span>
                   {label}
                 </a>
               </li>
             ))}
           </ol>
         </nav>
-        <div className="menu__footer label">
+        <div className="menu__footer">
           <Clock />
           <span className="menu__socials">
             {links.map((link) => (

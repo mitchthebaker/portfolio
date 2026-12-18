@@ -3,13 +3,18 @@
 // Experience, education and toolkit come from Mitchel's August 2022 resume and the previous
 // version of this site. Anything since then (marked TODO) still needs adding.
 //
-// In `statement` and `about`: *words in asterisks* render in the italic serif,
-// and {avatar} drops your portrait inline.
+// In `statement` and `about`, *words in asterisks* are picked out in gold.
 
-import avatar from './assets/avatar.webp';
+import avatar from './assets/pixel/avatar.png';
 import lisbon from './assets/photos/lisbon.webp';
 import goldenGate from './assets/photos/golden-gate.webp';
 import pointReyes from './assets/photos/point-reyes.webp';
+import lisbonPx1 from './assets/pixel/lisbon-1.png';
+import lisbonPx2 from './assets/pixel/lisbon-2.png';
+import goldenGatePx1 from './assets/pixel/golden-gate-1.png';
+import goldenGatePx2 from './assets/pixel/golden-gate-2.png';
+import pointReyesPx1 from './assets/pixel/point-reyes-1.png';
+import pointReyesPx2 from './assets/pixel/point-reyes-2.png';
 import firstDigitalShot from './assets/work/first-digital.webp';
 import veevShot from './assets/work/veev.webp';
 import heartbleedShot from './assets/work/heartbleed.webp';
@@ -23,13 +28,14 @@ export const profile = {
   coordinates: '37.77° N, 122.42° W',
   timeZone: 'America/Los_Angeles',
   timeZoneLabel: 'SF',
+  /** 40 × 40 pixel-art portrait, shown scaled up. */
   avatar,
   // TODO: your current address.
   email: 'TODO@mitchelbaker.com',
   statement:
     'Full-stack software engineer building web products end to end, from the *interface* to the API, database, and the pipeline that ships it.',
   about:
-    "Hi, I'm Mitchel {avatar} — a software engineer in San Francisco. My work is *full stack* by nature: intuitive interfaces, the business logic behind them, and the pipelines and servers that ship it all. Off the clock, I'm usually in the ocean or out exploring the Bay.",
+    "Hi, I'm Mitchel, a software engineer in San Francisco. My work is *full stack* by nature: intuitive interfaces, the business logic behind them, and the pipelines and servers that ship it all. Off the clock, I'm usually in the ocean or out exploring the Bay.",
 };
 
 export interface Job {
@@ -44,7 +50,7 @@ export interface Job {
   highlights: string[];
   stack: string[];
   url?: string;
-  /** Screenshot that follows the cursor when the row is hovered. */
+  /** Screenshot shown beside the highlights. */
   image?: string;
 }
 
@@ -113,7 +119,7 @@ export interface Project {
   tags: string[];
   year: string;
   url?: string;
-  /** Screenshot that follows the cursor when the row is hovered. */
+  /** Screenshot shown on the project card. */
   image?: string;
 }
 
@@ -137,6 +143,8 @@ export interface Photo {
   region: string;
   width: number;
   height: number;
+  /** Two low-resolution copies (coarsest first) the photo sharpens through as it scrolls in. */
+  pixel?: [string, string];
   /** From the original file's EXIF data. */
   date?: string;
   settings?: string[];
@@ -152,6 +160,7 @@ export const photos: Photo[] = [
     region: 'San Francisco',
     width: 1600,
     height: 1067,
+    pixel: [goldenGatePx1, goldenGatePx2],
     date: 'Aug 2019',
     settings: ['75mm', 'f/6.3', '1/80s', 'ISO 100'],
   },
@@ -162,6 +171,7 @@ export const photos: Photo[] = [
     region: 'Portugal',
     width: 1600,
     height: 1067,
+    pixel: [lisbonPx1, lisbonPx2],
     date: 'Feb 2019',
     settings: ['50mm', '1/100s', 'ISO 100'],
   },
@@ -172,6 +182,7 @@ export const photos: Photo[] = [
     region: 'California',
     width: 893,
     height: 596,
+    pixel: [pointReyesPx1, pointReyesPx2],
   },
 ];
 

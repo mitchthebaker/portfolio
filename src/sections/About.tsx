@@ -1,28 +1,18 @@
 import RichText from '../components/RichText.tsx';
-import { education, profile, work } from '../content.ts';
+import Sprite from '../components/Sprite.tsx';
+import { profile } from '../content.ts';
 
+/** An RPG-style dialogue box. */
 export default function About() {
-  const current = work[0];
-  const facts = [
-    { label: 'Currently', value: current ? `${current.role}, ${current.company}` : profile.title },
-    { label: 'Based in', value: profile.location },
-    { label: 'Studied', value: `${education.degree}, SF State` },
-  ];
-
   return (
-    <section className="about" id="about" tabIndex={-1} aria-label="About">
-      <span className="label about__label">(About)</span>
-      <p className="about__text">
-        <RichText text={profile.about} words />
-      </p>
-      <dl className="facts">
-        {facts.map((fact) => (
-          <div className="facts__item reveal" key={fact.label}>
-            <dt className="label">({fact.label})</dt>
-            <dd>{fact.value}</dd>
-          </div>
-        ))}
-      </dl>
+    <section className="section about" id="about" tabIndex={-1} aria-label="About">
+      <div className="dialog reveal">
+        <span className="card__tab">{profile.name.split(' ')[0]}</span>
+        <p className="dialog__text">
+          <RichText text={profile.about} />
+        </p>
+        <Sprite name="down" scale={3} className="dialog__next" />
+      </div>
     </section>
   );
 }

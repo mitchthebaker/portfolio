@@ -2,7 +2,7 @@
 
 Personal site for Mitchel Baker, full-stack software engineer. A static React + TypeScript app built with [Vite](https://vite.dev) and hosted on [Cloudflare Pages](https://pages.cloudflare.com). There is no server, no Docker, and nothing to keep running.
 
-**Design:** editorial and work-first, on warm paper. Full-width condensed type (Archivo) with Instrument Serif italic accents and JetBrains Mono labels. The hero leads with a summary of recent roles; the Experience section lists each role with highlights and stack, and a screenshot trails the cursor as you move down the list. Photography is a small section near the end: a camera viewfinder that cycles through a few photos with their real EXIF exposure readouts. Motion: letter-by-letter intro, a scroll-reactive marquee, scroll-scrubbed reveals, and smooth scrolling from [Lenis](https://github.com/darkroomengineering/lenis). Everything falls back to a still, fully usable page for visitors who prefer reduced motion.
+**Design:** an old-school 8-bit look. Pixel fonts ([Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) for headings and buttons, [VT323](https://fonts.google.com/specimen/VT323) for reading text), a small fixed palette, notched pixel frames and hand-drawn sprites (`src/lib/sprites.ts`). The top of the page is a title screen over a generated night-time city skyline, with a "Player 1" card. Experience comes first: each role is a card with highlights, stack and a screenshot. Photos are a small section near the end; each one sharpens from coarse pixels to the real image as it scrolls in. Animation is stepped, like old hardware, and everything stops for visitors who prefer reduced motion.
 
 ## Local development
 
@@ -18,19 +18,22 @@ npm run lint
 
 ## Editing content
 
-All copy and links live in **`src/content.ts`**: statement, about, work history, projects, photos and contact links. Entries marked `TODO` are placeholders to replace before merging to `main`. In the statement and about text, `*words*` render in the italic serif and `{avatar}` drops your portrait inline.
+All copy and links live in **`src/content.ts`**: statement, about, work history, projects, photos and contact links. Entries marked `TODO` are placeholders to replace before merging to `main`. In the statement and about text, `*words*` are picked out in gold.
 
 ```
 src/
   content.ts          ← edit this
   sections/           Hero, Band, About, Experience, Projects, Photos, Contact
-  components/         Nav, Viewfinder, CursorPreview, Marquee, Clock, SplitChars, RichText, …
-  lib/smoothScroll.ts Lenis setup + in-page link handling
-  assets/             avatar, photos, work + project previews (all pre-compressed)
+  components/         Nav, Sprite, Skyline, SectionHeader, Clock, RichText
+  lib/sprites.ts      pixel art for the icons, one string per row
+  lib/scroll.ts       in-page link handling
+  assets/             photos, work + project screenshots (all pre-compressed)
+  assets/pixel/       the pixel portrait and low-res photo copies
   styles.css
 public/
   _headers            Cloudflare Pages response headers (caching, security)
   404.html            served by Pages for unknown paths
+  fonts/              the two pixel fonts, for 404.html
   og.jpg              link-preview image
 ```
 
@@ -38,6 +41,14 @@ Media in `src/assets` was resized and stripped of EXIF/GPS metadata (camera sett
 
 ```sh
 convert input.jpg -auto-orient -strip -resize 1600x -quality 78 src/assets/photos/name.webp
+```
+
+Each photo also has two tiny copies it sharpens through, and the portrait is a 40 × 40 pixel version of a headshot (both drawn scaled up with `image-rendering: pixelated`):
+
+```sh
+convert src/assets/photos/name.webp -resize 30x20^ -gravity center -extent 30x20 +dither -colors 16 -strip PNG8:src/assets/pixel/name-1.png
+convert src/assets/photos/name.webp -resize 75x50^ -gravity center -extent 75x50 +dither -colors 32 -strip PNG8:src/assets/pixel/name-2.png
+convert headshot.jpg -resize 40x40^ -gravity center -extent 40x40 +dither -colors 20 -strip PNG8:src/assets/pixel/avatar.png
 ```
 
 ## Deploying to Cloudflare Pages

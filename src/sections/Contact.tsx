@@ -1,6 +1,5 @@
-import SplitChars from '../components/SplitChars.tsx';
-import ArrowIcon from '../components/ArrowIcon.tsx';
-import Clock from '../components/Clock.tsx';
+import SectionHeader from '../components/SectionHeader.tsx';
+import Sprite from '../components/Sprite.tsx';
 import { links, profile } from '../content.ts';
 import { sectionIndex } from '../lib/sections.ts';
 
@@ -9,43 +8,38 @@ const year = new Date().getFullYear();
 export default function Contact() {
   return (
     <footer className="contact" id="contact" tabIndex={-1} aria-labelledby="contact-title">
-      <div className="contact__top label">
-        <span>({sectionIndex('contact')})</span>
-        <h2 id="contact-title" className="contact__heading">
-          Contact
-        </h2>
-        <Clock />
-      </div>
+      <div className="section contact__inner">
+        <SectionHeader id="contact-title" index={sectionIndex('contact')} title="Contact" icon="envelope" />
 
-      <div className="contact__cta-wrap">
-        <a className="contact__cta roll" href={`mailto:${profile.email}`}>
-          <span className="visually-hidden">Say hello — email {profile.email}</span>
-          <SplitChars text="Say hello" />
-        </a>
-      </div>
-
-      <div className="contact__row">
-        <a className="contact__email" href={`mailto:${profile.email}`}>
-          {profile.email}
-          <ArrowIcon className="external-arrow" />
-        </a>
-        <ul className="contact__links">
-          {links.map((link) => (
-            <li key={link.label}>
-              <a href={link.href} className="label">
-                {link.label} <ArrowIcon className="external-arrow" />
+        <div className="card contact__card reveal">
+          <p className="contact__continue" aria-hidden="true">
+            Continue?
+            <span className="caret" />
+          </p>
+          <p className="contact__text">Have a role, a project, or a question? My inbox is open.</p>
+          <div className="contact__actions">
+            <a className="btn btn--primary" href={`mailto:${profile.email}`}>
+              <Sprite name="cursor" scale={2} />
+              Say hello
+            </a>
+            {links.map((link) => (
+              <a className="btn" key={link.label} href={link.href}>
+                {link.label}
               </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+            ))}
+          </div>
+          <a className="contact__email" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
+        </div>
 
-      <div className="contact__legal label">
-        <span>
-          © {year} {profile.name}
-        </span>
-        <a href="https://github.com/mitchthebaker/portfolio">Built with React + Vite — source</a>
-        <a href="#top">Back to top ↑</a>
+        <div className="contact__legal">
+          <span>
+            © {year} {profile.name}
+          </span>
+          <a href="https://github.com/mitchthebaker/portfolio">Built with React + Vite</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </div>
     </footer>
   );
