@@ -1,77 +1,35 @@
-import { useEffect, useRef } from 'react';
-import Marquee from '../components/Marquee.tsx';
-import ArrowIcon from '../components/ArrowIcon.tsx';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.ts';
-import { profile } from '../content.ts';
-import heroVideo from '../assets/hero.mp4';
-import heroPoster from '../assets/hero-poster.webp';
-import avatar from '../assets/avatar.webp';
-
-function HeroVideo() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const reducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (reducedMotion) {
-      video.pause();
-      return;
-    }
-
-    // React sets `muted` as a property rather than an attribute; iOS only allows
-    // autoplay for videos it can see are muted, so set it explicitly before play().
-    video.muted = true;
-
-    // Only play while the hero is on screen.
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        // Autoplay can still be refused (e.g. iOS Low Power Mode); the poster stays up.
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    });
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [reducedMotion]);
-
-  return (
-    <video
-      ref={videoRef}
-      className="hero__video"
-      src={heroVideo}
-      poster={heroPoster}
-      muted
-      loop
-      playsInline
-      preload="auto"
-      disablePictureInPicture
-      aria-hidden="true"
-      tabIndex={-1}
-    />
-  );
-}
+import SplitChars from '../components/SplitChars.tsx';
+import RichText from '../components/RichText.tsx';
+import Viewfinder from '../components/Viewfinder.tsx';
+import { photos, profile } from '../content.ts';
 
 export default function Hero() {
+  const [first, last] = profile.name.split(' ');
+
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title">
-      <HeroVideo />
-      <div className="hero__scrim" />
-      <h1 className="hero__name" id="hero-title">
-        <span className="visually-hidden">{profile.name}</span>
-        <Marquee text={`${profile.name} —`} />
-      </h1>
-      <div className="hero__meta">
-        <ArrowIcon className="hero__arrow" />
-        <div className="hero__meta-row">
-          <p className="hero__role">
-            {profile.title}
-            <br />
-            {profile.location}
-          </p>
-          <img className="hero__avatar" src={avatar} alt="" width={160} height={160} />
-        </div>
+    <section className="hero" id="top" tabIndex={-1} aria-labelledby="hero-title">
+      <p className="hero__statement">
+        <RichText text={profile.statement} />
+      </p>
+
+      <Viewfinder className="hero__viewfinder" photos={photos} />
+
+      <div className="hero__meta label">
+        <span>{profile.roles.join(' & ')}</span>
+        <span className="hero__coords">
+          {profile.location} — {profile.coordinates}
+        </span>
+        <a className="hero__scroll" href="#about">
+          (Scroll) <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div className="hero__name-wrap">
+        <h1 className="hero__name" id="hero-title">
+          <span className="visually-hidden">{profile.name}</span>
+          <SplitChars className="hero__word" text={first} />{' '}
+          <SplitChars className="hero__word" text={last} offset={first.length} />
+        </h1>
       </div>
     </section>
   );

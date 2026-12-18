@@ -1,28 +1,39 @@
+import { useEffect } from 'react';
 import Nav from './components/Nav.tsx';
-import Footer from './components/Footer.tsx';
 import Hero from './sections/Hero.tsx';
-import Intro from './sections/Intro.tsx';
+import Band from './sections/Band.tsx';
+import About from './sections/About.tsx';
 import Work from './sections/Work.tsx';
 import Projects from './sections/Projects.tsx';
 import Photos from './sections/Photos.tsx';
-import Connect from './sections/Connect.tsx';
+import Contact from './sections/Contact.tsx';
+import { handleAnchorClicks, initSmoothScroll } from './lib/smoothScroll.ts';
 
 export default function App() {
+  useEffect(() => {
+    const stopSmoothScroll = initSmoothScroll();
+    const stopAnchors = handleAnchorClicks();
+    return () => {
+      stopAnchors();
+      stopSmoothScroll();
+    };
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
       <Nav />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <Intro />
+        <Band />
+        <About />
         <Work />
         <Projects />
         <Photos />
-        <Connect />
       </main>
-      <Footer />
+      <Contact />
     </>
   );
 }

@@ -1,21 +1,22 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.ts';
 
 interface MarqueeProps {
-  text: string;
+  children: ReactNode;
   /** Base speed in px/s. Negative moves left. */
   speed?: number;
   /** Copies rendered back to back; enough to cover wide screens plus one wrap. */
   copies?: number;
+  className?: string;
 }
 
 /**
- * Endless horizontal text loop. Scrolling the page speeds it up, and scrolling
- * back up reverses its direction. Writes the transform straight to the DOM every
- * frame, so it never re-renders React. Stays still for reduced-motion visitors.
+ * Endless horizontal loop. Scrolling the page speeds it up, and scrolling back up
+ * reverses it. Writes the transform straight to the DOM every frame, so it never
+ * re-renders React. Stands still for reduced-motion visitors. Decorative only.
  */
-export default function Marquee({ text, speed = -60, copies = 4 }: MarqueeProps) {
-  const trackRef = useRef<HTMLSpanElement>(null);
+export default function Marquee({ children, speed = -60, copies = 4, className }: MarqueeProps) {
+  const trackRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -76,14 +77,14 @@ export default function Marquee({ text, speed = -60, copies = 4 }: MarqueeProps)
   }, [reducedMotion, speed]);
 
   return (
-    <span className="marquee" aria-hidden="true">
-      <span className="marquee__track" ref={trackRef}>
+    <div className={`marquee ${className ?? ''}`} aria-hidden="true">
+      <div className="marquee__track" ref={trackRef}>
         {Array.from({ length: copies }, (_, i) => (
-          <span className="marquee__copy" key={i}>
-            {text}
-          </span>
+          <div className="marquee__copy" key={i}>
+            {children}
+          </div>
         ))}
-      </span>
-    </span>
+      </div>
+    </div>
   );
 }

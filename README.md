@@ -1,6 +1,8 @@
 # mitchelbaker.com
 
-Personal site for Mitchel Baker. A static React + TypeScript app built with [Vite](https://vite.dev) and hosted on [Cloudflare Pages](https://pages.cloudflare.com). There is no server, no Docker, and nothing to keep running.
+Personal site for Mitchel Baker, software engineer and photographer. A static React + TypeScript app built with [Vite](https://vite.dev) and hosted on [Cloudflare Pages](https://pages.cloudflare.com). There is no server, no Docker, and nothing to keep running.
+
+**Design:** a camera viewfinder motif on warm paper. The hero cycles through real photos with their actual EXIF exposure readouts, set against full-width condensed type (Archivo), with Instrument Serif italic accents and JetBrains Mono labels. Motion: letter-by-letter intro, a scroll-reactive marquee, scroll-scrubbed reveals, a pinned sideways photo strip, and project previews that trail the cursor. Smooth scrolling comes from [Lenis](https://github.com/darkroomengineering/lenis). Everything falls back to a still, fully usable page for visitors who prefer reduced motion.
 
 ## Local development
 
@@ -16,14 +18,15 @@ npm run lint
 
 ## Editing content
 
-All copy and links live in **`src/content.ts`**: intro, work history, projects, photos and contact links. Entries marked `TODO` are placeholders to replace before merging to `main`.
+All copy and links live in **`src/content.ts`**: statement, about, work history, projects, photos and contact links. Entries marked `TODO` are placeholders to replace before merging to `main`. In the statement and about text, `*words*` render in the italic serif and `{avatar}` drops your portrait inline.
 
 ```
 src/
   content.ts          ← edit this
-  sections/           Hero, Intro, Work, Projects, Photos, Connect
-  components/         Nav, Footer, Section, Marquee, ArrowIcon
-  assets/             hero video + poster, avatar, photos (all pre-compressed)
+  sections/           Hero, Band, About, Work, Projects, Photos, Contact
+  components/         Nav, Viewfinder, Marquee, Clock, SplitChars, RichText, …
+  lib/smoothScroll.ts Lenis setup + in-page link handling
+  assets/             avatar, photos, project previews (all pre-compressed)
   styles.css
 public/
   _headers            Cloudflare Pages response headers (caching, security)
@@ -31,7 +34,7 @@ public/
   og.jpg              link-preview image
 ```
 
-Media in `src/assets` was resized and stripped of EXIF/GPS metadata. If you add photos, do the same, e.g.:
+Media in `src/assets` was resized and stripped of EXIF/GPS metadata (camera settings are copied into `content.ts` by hand). If you add photos, do the same, e.g.:
 
 ```sh
 convert input.jpg -auto-orient -strip -resize 1600x -quality 78 src/assets/photos/name.webp
